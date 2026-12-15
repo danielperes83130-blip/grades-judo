@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  © 2026 – Tous droits réservés.
+  Application « Évaluation des grades Judo » conçue et développée par Daniel Péres, 6e Dan.
+  Utilisation gratuite autorisée dans un cadre personnel, pédagogique et associatif.
+  -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -624,18 +629,82 @@
         #listes h4 { margin: 8px 0 2px; font-size: .85rem; }
         #listes ul { margin: 0; padding-left: 20px; columns: 14em; }
         @media print { #listes { display: none; } }
+
+        .copyright-notice {
+            margin: 22px 0 8px;
+            padding: 12px 10px;
+            border-top: 1px solid #cbd5e1;
+            color: #475569;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .copyright-notice strong {
+            color: #1e293b;
+        }
+
+
+        /* Bandeau recentré : titre agrandi + grand logo judo (soleil), sans logo Comité */
+        .header-logo-container { display: grid !important; grid-template-columns: minmax(0, 1fr) 270px !important; grid-template-rows: auto !important; column-gap: 20px !important; align-items: center !important; min-height: 0 !important; }
+        .header-logo-container .titres { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; text-align: center !important; align-self: center !important; }
+        .header-logo-container::after { grid-column: 2 !important; grid-row: 1 !important; height: 240px !important; }
+        .header-logo-container h1 { font-size: 2.1rem !important; line-height: 1.15 !important; }
+        .header-logo-container .title-disciplines { font-size: .72em !important; white-space: nowrap !important; margin-top: 4px; }
+        .header-logo-container .initiator-tag { grid-column: auto !important; grid-row: auto !important; white-space: nowrap !important; font-size: .9rem !important; margin: 12px 0 0 !important; text-align: center !important; }
+        @media screen and (max-width: 700px) {
+            .header-logo-container { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto !important; row-gap: 6px !important; }
+            .header-logo-container::after { grid-column: 1 !important; grid-row: 1 !important; height: 170px !important; width: 100% !important; }
+            .header-logo-container .titres { grid-column: 1 !important; grid-row: 2 !important; margin-top: 0 !important; }
+            .header-logo-container h1 { font-size: 1.45rem !important; }
+            .header-logo-container .initiator-tag { font-size: clamp(.56rem, 2.9vw, .8rem) !important; margin-top: 8px !important; }
+        }
+        @media print {
+            .header-logo-container { grid-template-columns: minmax(0, 1fr) 150px !important; }
+            .header-logo-container::after { height: 120px !important; }
+            .header-logo-container h1 { font-size: 1.5rem !important; }
+            .header-logo-container .initiator-tag { font-size: .75rem !important; margin: 4px 0 0 !important; }
+        }
+
+        /* Initiateur : à gauche, juste au-dessus de la ligne noire */
+        .container > .initiator-tag { text-align: left !important; white-space: nowrap !important; font-size: .9rem !important; margin: 0 0 4px 0 !important; padding: 0 !important; }
+        @media screen and (max-width: 700px) { .container > .initiator-tag { font-size: clamp(.56rem, 2.9vw, .8rem) !important; } }
+        @media print { .container > .initiator-tag { font-size: .75rem !important; margin: 0 0 3px 0 !important; } }
+
+        /* Bandeau plus compact */
+        .header-logo-container { grid-template-columns: minmax(0, 1fr) 190px !important; margin-bottom: 4px !important; }
+        .header-logo-container::after { height: 140px !important; }
+        .header-logo-container h1 { font-size: 1.9rem !important; }
+        @media screen and (max-width: 700px) {
+            .header-logo-container { grid-template-columns: minmax(0, 1fr) !important; row-gap: 2px !important; }
+            .header-logo-container::after { height: 100px !important; }
+            .header-logo-container h1 { font-size: 1.3rem !important; }
+        }
+        @media print {
+            .header-logo-container { grid-template-columns: minmax(0, 1fr) 110px !important; }
+            .header-logo-container::after { height: 85px !important; }
+        }
+
+        /* Titre sur une seule ligne, quelle que soit la largeur de l'écran */
+        .header-logo-container .main-title { white-space: nowrap !important; }
+        @media screen and (max-width: 700px) {
+            .header-logo-container h1 { font-size: 4.5vw !important; letter-spacing: 0 !important; }
+            .header-logo-container .main-title { letter-spacing: 0 !important; }
+        }
+        @media screen and (min-width: 701px) and (max-width: 900px) {
+            .header-logo-container h1 { font-size: 3.4vw !important; }
+        }
 </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header-logo-container">
-        <!-- Logo intégré directement au fichier HTML : aucun fichier image séparé nécessaire -->
-        <img src="data:image/jpeg;base64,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" alt="Comité du Var Judo" class="committee-logo">
-        <div class="initiator-tag">Initiateur de l'application :<br><strong>Daniel Péres, 6e Dan</strong></div>
-        <div class="titres"><div class="org-header">Comité du Var Judo</div>
-        <h1><span class="main-title">ÉVALUATION DES GRADES JUDO</span><span class="title-disciplines">NAGE WAZA &amp; NE WAZA</span></h1></div>
+        <div class="titres">
+            <h1><span class="main-title">ÉVALUATION DES GRADES JUDO</span><span class="title-disciplines">NAGE WAZA &amp; NE WAZA</span></h1>
+        </div>
     </div>
+
+    <div class="initiator-tag">Initiateur de l'application : <strong>Daniel Péres, 6e Dan</strong></div>
 
     <!-- Formulaire Candidat, Professeur & Grade -->
     <div class="belt" aria-hidden="true"></div>
@@ -766,6 +835,12 @@
         <div id="listeSuivi"></div>
         <button type="button" class="btn btn-secondary" onclick="exporterSuivi()">Exporter le suivi (Excel / CSV)</button>
     </details>
+    <div class="copyright-notice">
+        <strong>© 2026 – Tous droits réservés</strong><br>
+        Application « Évaluation des grades Judo » conçue et développée par Daniel Péres, 6e Dan.<br>
+        Utilisation gratuite autorisée dans un cadre personnel, pédagogique et associatif,
+        notamment pour les clubs, enseignants et pratiquants de judo.<br>
+     </div>
 </div>
 
 <script>
@@ -1270,7 +1345,7 @@
     function fiche() {
         if (!drawnGrade) { alert('Lancez d’abord le tirage au sort.'); return null; }
         const g = byId('gradeSelect');
-        const L = ['ÉVALUATION DES GRADES JUDO - Comité du Var Judo', '',
+        const L = ['ÉVALUATION DES GRADES JUDO', '',
             'Élève : ' + (byId('judokaName').value || 'Non renseigné'),
             'Professeur : ' + (byId('evaluatorName').value || 'Non renseigné'),
             'Grade présenté : ' + gradeConfigs[g.value].label,
